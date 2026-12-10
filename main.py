@@ -16,6 +16,8 @@ LINE_PARTS = [
 
 
 def build_entry():
+    # Join without adding spacing: part two carries its leading space,
+    # so the assembled line keeps exactly one space after the comma.
     return "".join(LINE_PARTS).strip()
 
 
@@ -24,6 +26,9 @@ def check_entry(entry):
     assert 1 <= len(entry) <= 140, "entry must be 1-140 characters"
     assert entry.isascii(), "plain ASCII so char and byte counts agree"
     assert len(entry.encode("utf-8")) == len(entry)
+    assert "\n" not in entry, "entry must be one line"
+    for phrase in ("At 1%", "frame the sunset", "becomes a mirror"):
+        assert phrase in entry, phrase
 
 
 def main():
