@@ -6,6 +6,9 @@ Gate: UTF-8 text, 1-140 characters, not only white space.
 
 import os
 
+# The winning line, kept in two parts at its natural turn:
+# the framed sunset (the height of the moment) and the death
+# that turns the camera screen into a mirror instead of a photo.
 LINE_PARTS = [
     "At 1%, I frame the sunset perfectly,",
     " then my phone dies and the camera becomes a mirror.",
