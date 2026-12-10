@@ -1,0 +1,38 @@
+"""Phone Dies at 1%: One-Line Joke Contest - make.fun entry.
+
+Writes one joke line to /output/entry.txt.
+Gate: UTF-8 text, 1-140 characters, not only white space.
+"""
+
+import os
+
+LINE_PARTS = [
+    "At 1%, I frame the sunset perfectly,",
+    " then my phone dies and the camera becomes a mirror.",
+]
+
+
+def build_entry():
+    return "".join(LINE_PARTS).strip()
+
+
+def check_entry(entry):
+    assert entry.strip(), "entry must not be only whitespace"
+    assert 1 <= len(entry) <= 140, "entry must be 1-140 characters"
+    assert entry.isascii(), "plain ASCII so char and byte counts agree"
+    assert len(entry.encode("utf-8")) == len(entry)
+
+
+def main():
+    entry = build_entry()
+    check_entry(entry)
+    out_path = os.environ.get("ENTRY_OUT", "/output/entry.txt")
+    parent = os.path.dirname(out_path)
+    if parent:
+        os.makedirs(parent, exist_ok=True)
+    with open(out_path, "w", encoding="utf-8") as fh:
+        fh.write(entry)
+
+
+if __name__ == "__main__":
+    main()
